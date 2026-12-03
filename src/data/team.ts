@@ -21,6 +21,7 @@ export const team: TeamMember[] = [
     credentialsProfessionalInstitution: "UNACH",
     credentialsSpecialty: "9648594",
     credentialsSpecialtyInstitution: "UNACH",
+    photo: "/aboutme_jesus_antonio.jpg",
   },
   {
     id: "tm-juan-jose-cruz-cruz",
@@ -32,6 +33,7 @@ export const team: TeamMember[] = [
     credentialsProfessionalInstitution: "UNACH",
     credentialsSpecialty: "9640521",
     credentialsSpecialtyInstitution: "UNAM",
+    photo: "/aboutme_juan_jose.jpg",
   },
   {
     id: "tm-juan-carlos-esquina-vera",
@@ -43,5 +45,6 @@ export const team: TeamMember[] = [
     credentialsProfessionalInstitution: "UADG",
     credentialsSpecialty: "6249639",
     credentialsSpecialtyInstitution: "UNAM",
+    photo: "/aboutme_juan_carlos.jpg",
   },
 ];

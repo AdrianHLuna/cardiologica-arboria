@@ -48,6 +48,7 @@ export function baseGraph() {
     name: `${member.title} ${member.name}`,
     medicalSpecialty: member.specialty,
     description: member.bio,
+    ...(member.photo ? { image: `${baseUrl}${member.photo}` } : {}),
     hasCredential: [
       {
         "@type": "EducationalOccupationalCredential",
@@ -77,6 +78,7 @@ export function baseGraph() {
       name: clinic.name,
       description: clinic.legalDescription,
       url: baseUrl,
+      image: `${baseUrl}/hero1.jpg`,
       medicalSpecialty: "Cardiology",
       knowsAbout: [...diseases.map((d) => d.name), ...services.map((s) => s.name)],
       telephone: clinic.phone,

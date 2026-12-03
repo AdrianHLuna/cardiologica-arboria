@@ -21,8 +21,9 @@ function WhatsAppIcon({ className }: { className?: string }) {
 
 /**
  * Chrome persistente propio (AGENTS.md §1, eje de diversidad obligatorio):
- * píldora de WhatsApp anclada abajo-DERECHA (con 3 barritas internas
- * animadas tipo pulso, continúa la identidad "Triada de Pulso" del sitio)
+ * píldora de WhatsApp anclada abajo-IZQUIERDA (para no interferir con la
+ * "Triada de Pulso" animada en la esquina inferior derecha del Hero; con 3
+ * barritas internas animadas tipo pulso, continúa la identidad del sitio)
  * + botón circular de Llamar justo arriba — **corrección 2026-12-02,
  * feedback directo del usuario: el chrome persistente siempre debe llevar
  * ambos botones (WhatsApp real + Llamar), y el ícono de WhatsApp debe ser
@@ -38,7 +39,7 @@ export default function FloatingButtons({ context }: FloatingButtonsProps) {
   const telLink = `tel:${clinic.phone.replace(/\D/g, "")}`;
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 hidden flex-col items-end gap-3 md:flex">
+    <div className="fixed bottom-5 left-5 z-50 hidden flex-col items-start gap-3 md:flex">
       <a
         href={telLink}
         aria-label="Llamar al consultorio"

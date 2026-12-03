@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { clinic, team, diseases, services, symptoms } from "@/data";
 import { generateHomeSchemas } from "@/lib/schemas";
@@ -19,42 +20,75 @@ export default function Home() {
     <>
       <StructuredData data={generateHomeSchemas()} />
 
-      {/* Hero: fondo ink, H1 editorial a la izquierda, "Triada de Pulso"
-          (3 grupos de barras, uno por doctor) como watermark asimétrico,
-          no centrado ni en espejo — primer Hero del proyecto sin foto de
-          un único doctor, porque son 3. */}
-      <section className="relative flex min-h-[calc(100dvh-var(--header-h,113px))] flex-col overflow-hidden bg-ink text-ink-foreground">
-        <div className="pointer-events-none absolute bottom-10 right-6 opacity-70 sm:bottom-16 sm:right-14">
+      {/* Hero: hero1.jpg (fachada de la clínica) a pantalla completa como
+          fondo con velo azul marino para contraste; encima, distribución en
+          dos mitades: izquierda con texto editorial y CTAs, derecha con
+          hero2.jpg (los 3 cardiólogos de Cardiológica Arboria). */}
+      <section className="relative flex min-h-[calc(100dvh-var(--header-h,113px))] items-center overflow-hidden bg-ink text-ink-foreground">
+        <Image
+          src="/hero1.jpg"
+          alt="Fachada del consultorio Cardiológica Arboria en Tuxtla Gutiérrez, Chiapas"
+          fill
+          preload
+          quality={75}
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/80 to-ink/60"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-ink/35"
+        />
+        <div className="pointer-events-none absolute bottom-5 right-6 z-0 hidden opacity-35 lg:block">
           <HeroPulseBars tone="light" />
         </div>
-        <div className="relative z-10 mx-auto flex max-w-6xl flex-1 flex-col justify-center px-4 py-24">
-          <span className="inline-flex w-fit items-center gap-2 rounded-full bg-primary/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-primary">
-            <Users className="h-3.5 w-3.5" aria-hidden="true" /> 3 cardiólogos, un mismo consultorio
-          </span>
-          <h1 className="font-heading mt-6 max-w-2xl text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
-            Cardiológica Arboria
-          </h1>
-          <p className="mt-6 max-w-xl text-lg text-ink-foreground/80">
-            Ecocardiografía, cardiología intervencionista y hemodinamia bajo un mismo consultorio en{" "}
-            {clinic.city}, {clinic.state}. Diagnóstico claro y seguimiento real del corazón.
-          </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <a
-              href={whatsappLink}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-2 rounded-full bg-primary px-7 py-4 font-semibold text-primary-foreground shadow-lg transition-transform hover:scale-105"
-            >
-              <MessageCircle className="h-5 w-5" aria-hidden="true" />
-              Agendar por WhatsApp
-            </a>
-            <a
-              href={`tel:${clinic.phone}`}
-              className="flex items-center gap-2 rounded-full border border-ink-foreground/30 px-7 py-4 font-semibold text-ink-foreground transition-colors hover:border-primary hover:text-primary"
-            >
-              <Phone className="h-5 w-5" aria-hidden="true" />
-              Llamar al consultorio
-            </a>
+
+        <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:gap-12 lg:py-20">
+          <div className="flex flex-col justify-center">
+            <span className="inline-flex w-fit items-center gap-2 rounded-full border border-primary/30 bg-ink/70 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-primary backdrop-blur-sm">
+              <Users className="h-3.5 w-3.5" aria-hidden="true" /> 3 cardiólogos, un mismo consultorio
+            </span>
+            <h1 className="font-heading mt-6 text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl xl:text-6xl">
+              Cardiológica Arboria
+            </h1>
+            <p className="mt-5 max-w-xl text-base text-ink-foreground/90 sm:text-lg">
+              Ecocardiografía, cardiología intervencionista y hemodinamia bajo un mismo consultorio en{" "}
+              {clinic.city}, {clinic.state}. Diagnóstico claro y seguimiento real del corazón.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href={whatsappLink}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-2 rounded-full bg-primary px-7 py-4 font-semibold text-primary-foreground shadow-lg transition-transform hover:scale-105"
+              >
+                <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                Agendar por WhatsApp
+              </a>
+              <a
+                href={`tel:${clinic.phone}`}
+                className="flex items-center gap-2 rounded-full border border-ink-foreground/40 bg-ink/40 px-7 py-4 font-semibold text-ink-foreground backdrop-blur-sm transition-colors hover:border-primary hover:text-primary"
+              >
+                <Phone className="h-5 w-5" aria-hidden="true" />
+                Llamar al consultorio
+              </a>
+            </div>
+          </div>
+
+          <div className="relative aspect-[3/2] w-full overflow-hidden rounded-[2rem] border border-ink-foreground/20 bg-ink/40 shadow-2xl ring-1 ring-white/10">
+            <Image
+              src="/hero2.jpg"
+              alt="Los tres médicos cardiólogos de Cardiológica Arboria en el consultorio"
+              fill
+              loading="eager"
+              fetchPriority="high"
+              quality={75}
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover object-top"
+            />
           </div>
         </div>
       </section>
@@ -79,13 +113,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Nuestro Equipo: ampliada 2026-12-02 (feedback del usuario) — cada
-          tarjeta ahora lleva bio real + panel de formación/cédulas, por lo
-          que el contenedor pasa de max-w-5xl a max-w-6xl para dar espacio
-          real al contenido extra, no solo agrandar visualmente. Interactiva
-          (clic expande/activa una tarjeta), con desfase vertical alterno y
-          reveal escalonado al entrar en viewport — sin fotos reales ni
-          rostros generados con IA de los 3 médicos (AGENTS.md §5). */}
+      {/* Nuestro Equipo: los 3 expedientes siempre visibles con tratamiento
+          idéntico (foto real de cada cardiólogo + bio + formación/cédulas). */}
       <section id="equipo" aria-labelledby="equipo-heading" className="bg-ink px-4 py-24 text-ink-foreground">
         <div className="mx-auto max-w-6xl">
           <div className="text-center">
@@ -242,40 +271,57 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CTA final: reutiliza la "Triada de Pulso" del Hero a baja
-          opacidad, nunca 2 blobs genéricos. */}
-      <section aria-labelledby="cta-heading" className="relative overflow-hidden bg-ink px-4 py-24 text-center text-ink-foreground">
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.12]">
-          <HeroPulseBars tone="dark" />
+      {/* CTA final: fondo claro con degradado sutil al azul de marca para
+          diferenciarse claramente del Footer (bg-ink) y enmarcar la foto
+          luminosa del equipo completo (calltoaction.jpg). */}
+      <section
+        aria-labelledby="cta-heading"
+        className="relative overflow-hidden border-t border-border bg-gradient-to-br from-background via-background to-secondary/[0.09] px-4 py-20 text-foreground sm:py-24"
+      >
+        <div className="pointer-events-none absolute -bottom-2 right-6 hidden opacity-[0.08] lg:block">
+          <HeroPulseBars tone="light" />
         </div>
-        <div className="relative mx-auto max-w-2xl">
-          <span className="inline-block rounded-full bg-primary/20 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-primary">
-            Agenda tu consulta
-          </span>
-          <h2 id="cta-heading" className="font-heading mt-4 text-2xl font-bold md:text-3xl">
-            Da el siguiente paso en la salud de tu corazón
-          </h2>
-          <p className="mt-3 text-ink-foreground/80">
-            Cardiológica Arboria te acompaña con 3 cardiólogos, diagnósticos claros y estudios reales, sin
-            necesidad de cambiar de consultorio.
-          </p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <a
-              href={whatsappLink}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-8 py-4 font-semibold text-primary-foreground shadow-lg"
-            >
-              <MessageCircle className="h-5 w-5" aria-hidden="true" />
-              Agendar por WhatsApp
-            </a>
-            <a
-              href={`tel:${clinic.phone}`}
-              className="inline-flex items-center gap-2 rounded-full border border-ink-foreground/30 px-8 py-4 font-semibold text-ink-foreground hover:border-primary hover:text-primary"
-            >
-              <Phone className="h-5 w-5" aria-hidden="true" />
-              Llamar al consultorio
-            </a>
+        <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="text-center lg:col-span-5 lg:text-left">
+            <span className="inline-block rounded-full bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-primary">
+              Agenda tu consulta
+            </span>
+            <h2 id="cta-heading" className="font-heading mt-4 text-2xl font-bold text-foreground md:text-3xl">
+              Da el siguiente paso en la salud de tu corazón
+            </h2>
+            <p className="mt-3 text-muted-foreground">
+              Cardiológica Arboria te acompaña con 3 cardiólogos, diagnósticos claros y estudios reales, sin
+              necesidad de cambiar de consultorio.
+            </p>
+            <div className="mt-7 flex flex-wrap justify-center gap-3 lg:justify-start">
+              <a
+                href={whatsappLink}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-4 font-semibold text-primary-foreground shadow-lg transition-transform hover:scale-105"
+              >
+                <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                Agendar por WhatsApp
+              </a>
+              <a
+                href={`tel:${clinic.phone}`}
+                className="inline-flex items-center gap-2 rounded-full border border-secondary/30 bg-background px-7 py-4 font-semibold text-secondary transition-colors hover:border-primary hover:text-primary"
+              >
+                <Phone className="h-5 w-5" aria-hidden="true" />
+                Llamar al consultorio
+              </a>
+            </div>
+          </div>
+
+          <div className="relative aspect-[3/2] w-full overflow-hidden rounded-[2rem] border border-border bg-surface shadow-xl ring-1 ring-secondary/10 lg:col-span-7">
+            <Image
+              src="/calltoaction.jpg"
+              alt="Equipo médico y de atención de Cardiológica Arboria en Tuxtla Gutiérrez"
+              fill
+              quality={75}
+              sizes="(max-width: 1024px) 100vw, 58vw"
+              className="object-cover object-top"
+            />
           </div>
         </div>
       </section>
