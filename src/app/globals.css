@@ -1,0 +1,132 @@
+@import "tailwindcss";
+@plugin "tailwindcss-animate";
+
+/*
+ * Identidad visual REAL de Cardiológica Arboria (corrección 2026-12-02: el
+ * usuario entregó el logo real y "PALETA DE COLORES ARBORIA.pdf" después
+ * del primer build — reemplaza por completo la paleta ink/coral-pulso que
+ * se había inventado a falta de material de marca). Valores convertidos a
+ * OKLCH preservando hue/chroma real de cada hex del PDF oficial, nunca
+ * aproximados a un "rojo"/"azul" genérico:
+ *   Primarios: rojo #fe0202, azul marino #143692
+ *   Secundarios: granate #5e0001, rojo oscuro #8f0005, rosa-rojo #ff0049,
+ *   casi-negro #080808, azul marino muy oscuro #151651, azul-violeta
+ *   #4550b1, periwinkle #98a9dc, gris #706f6f.
+ * Sigue sin coincidir con dra-tania-diestel (vino/rojo/azul/dorado/crema),
+ * la otra cardióloga ya registrada en Tuxtla Gutiérrez.
+ */
+:root {
+  --header-h: 113px; /* fallback antes de que HeaderHeightVar mida el real; evita salto visual en el primer paint */
+  --ink: oklch(0.246 0.105 274.8); /* #151651 azul marino muy oscuro real — fondos oscuros (Equipo, CTA final) */
+  --ink-foreground: oklch(0.97 0.012 270); /* casi blanco con tinte frío, legible sobre el navy oscuro */
+  --primary: oklch(0.626 0.257 29.2); /* #fe0202 rojo real de marca — acento vivo principal */
+  --primary-foreground: oklch(0.99 0.004 60);
+  --background: oklch(0.985 0.004 264); /* blanco frío casi puro, el PDF de marca no define un "papel" cálido */
+  --surface: oklch(0.965 0.01 264); /* alterna con background en secciones claras */
+  --foreground: oklch(0.18 0.002 90); /* cerca del casi-negro real #080808, legible como texto de cuerpo */
+  --muted: oklch(0.93 0.015 270);
+  --muted-foreground: oklch(0.543 0.001 17.2); /* #706f6f gris real de marca, pasa AA sobre el background */
+  --border: oklch(0.87 0.025 270);
+  --accent: oklch(0.633 0.254 18.7); /* #ff0049 rosa-rojo real — segundo acento vivo, uso puntual (badges/hover) */
+  --accent-foreground: oklch(0.99 0.004 60);
+  --secondary: oklch(0.374 0.157 264.4); /* #143692 azul marino real — estructural, nunca un 2° acento vivo */
+  --secondary-foreground: oklch(0.98 0.005 270);
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --font-heading: var(--font-sora);
+  --font-sans: var(--font-plex);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-heading {
+  font-family: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ─── Mecánica de animación propia: "Triada de Pulso" ──────────────
+ * El Hero y el CTA final comparten un motivo de 3 grupos de barras tipo
+ * ecualizador (uno por cada uno de los 3 médicos del equipo), cada grupo
+ * con su propia duración/retraso para que nunca se muevan en sincronía —
+ * referencia directa y continua al número de doctores de la clínica,
+ * distinto de cualquier bob/giro/respiración/flujo ya usado en el
+ * registro del proyecto. */
+@keyframes pulse-bar {
+  0%, 100% { transform: scaleY(0.25); }
+  50% { transform: scaleY(1); }
+}
+.pulse-bar {
+  animation: pulse-bar 1.6s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+/* Reveal de tarjetas de catálogo: franja bajo el título que se dibuja como
+ * un pulso cruzando la tarjeta, alternando el lado de inicio por índice
+ * par/impar (mismo principio de alternancia que la cortina de Miroslava,
+ * mecanismo propio: aquí es una línea que crece, no una cortina sólida). */
+@keyframes sweep-in {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* "Ping" cardiaco en hover de CardImageHeader (PulseCard): un anillo coral
+ * se expande una sola vez desde el centro de la imagen, como un latido,
+ * en vez de zoom/grayscale/invertir/petal-fill ya usados en el registro. */
+@keyframes heartbeat-ping {
+  0% { transform: scale(0.4); opacity: 0.55; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+.group:hover .heartbeat-ring,
+.group:focus-visible .heartbeat-ring {
+  animation: heartbeat-ping 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Giro lentísimo y continuo usado en el watermark de fondo del Hero —
+ * nunca el mismo giro de 60s de dr-manuel-gonzalez-reyes (aquí es un solo
+ * ícono tenue, no un anillo grueso de marco). */
+@keyframes slow-spin {
+  to { transform: rotate(360deg); }
+}
+.animate-slow-spin {
+  animation: slow-spin 90s linear infinite;
+}
+
+/* Entrada del panel de detalle en TeamDossier al cambiar de médico
+ * seleccionado — fade + leve ascenso, nunca instantáneo. */
+@keyframes dossier-in {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.animate-dossier-in {
+  animation: dossier-in 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-bar,
+  .animate-slow-spin,
+  .animate-dossier-in {
+    animation: none !important;
+  }
+}
