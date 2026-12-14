@@ -137,7 +137,7 @@ export const diseases: MedicalCondition[] = [
       },
     ],
     sources: ["Guía de Práctica Clínica CENETEC: Diagnóstico y tratamiento de la insuficiencia cardiaca"],
-    relatedServices: ["s-ecocardiograma", "s-irm-cardiaca", "s-holter", "s-mapa"],
+    relatedServices: ["s-ecocardiograma", "s-holter", "s-mapa"],
     relatedSymptoms: [
       "sy-falta-aire",
       "sy-hinchazon-edema",
@@ -285,11 +285,11 @@ export const diseases: MedicalCondition[] = [
       {
         question: "¿Qué estudio ayuda a evaluar una malformación arteriovenosa?",
         answer:
-          "La ecografía vascular Doppler permite valorar el flujo anormal entre la arteria y la vena, y en algunos casos se complementa con resonancia magnética para definir con mayor detalle su tamaño y extensión.",
+          "La ecografía vascular Doppler permite valorar el flujo anormal entre la arteria y la vena de forma no invasiva y sirve como base para que el cardiólogo defina el seguimiento y los estudios complementarios necesarios según cada caso.",
       },
     ],
     sources: ["Guía de Práctica Clínica CENETEC: Diagnóstico de malformaciones vasculares"],
-    relatedServices: ["s-eco-vascular-doppler", "s-irm-cardiaca"],
+    relatedServices: ["s-eco-vascular-doppler"],
     relatedSymptoms: ["sy-fatiga-debilidad"],
     lastReviewed: "2026-12-02",
     image: "/images/diseases/malformaciones-arteriovenosas.jpg",
@@ -421,11 +421,11 @@ export const diseases: MedicalCondition[] = [
       {
         question: "¿Qué estudio detecta un aneurisma de aorta?",
         answer:
-          "La ecografía vascular Doppler y la resonancia magnética cardiaca son los estudios principales para identificar y medir un aneurisma de aorta, y permiten dar seguimiento a su tamaño en el tiempo sin exponer al paciente a radiación repetida.",
+          "La ecografía vascular Doppler y el ecocardiograma permiten identificar y medir un aneurisma de aorta, así como dar seguimiento periódico a su tamaño en el tiempo sin exponer al paciente a radiación repetida.",
       },
     ],
     sources: ["Guía de Práctica Clínica CENETEC: Diagnóstico y tratamiento del aneurisma de aorta"],
-    relatedServices: ["s-irm-cardiaca", "s-eco-vascular-doppler"],
+    relatedServices: ["s-eco-vascular-doppler"],
     relatedSymptoms: ["sy-dolor-pecho"],
     lastReviewed: "2026-12-02",
     image: "/images/diseases/aneurisma-de-aorta.jpg",
@@ -759,7 +759,6 @@ export const diseases: MedicalCondition[] = [
     ],
     treatments: [
       "Ecocardiograma para definir el tipo y la gravedad de la cardiomiopatía",
-      "Resonancia magnética cardiaca cuando se requiere mayor detalle del tejido muscular",
       "Control de la causa de fondo cuando es identificable",
       "Seguimiento cardiológico continuo",
     ],
@@ -781,7 +780,7 @@ export const diseases: MedicalCondition[] = [
       },
     ],
     sources: ["Guía de Práctica Clínica CENETEC: Diagnóstico y tratamiento de las cardiomiopatías"],
-    relatedServices: ["s-ecocardiograma", "s-irm-cardiaca"],
+    relatedServices: ["s-ecocardiograma"],
     relatedSymptoms: ["sy-falta-aire", "sy-fatiga-debilidad", "sy-hinchazon-edema"],
     lastReviewed: "2026-12-02",
     image: "/images/diseases/cardiomiopatias.jpg",

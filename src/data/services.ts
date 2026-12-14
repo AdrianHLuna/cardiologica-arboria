@@ -157,7 +157,7 @@ export const services: MedicalService[] = [
     description:
       "Estudio de ultrasonido que evalúa el flujo de sangre en arterias y venas, útil para detectar obstrucciones, malformaciones y aneurismas.",
     longDescription:
-      "La ecografía vascular Doppler utiliza ondas de ultrasonido para medir la velocidad y dirección del flujo sanguíneo dentro de arterias y venas. Permite detectar estrechamientos, obstrucciones, malformaciones arteriovenosas y aneurismas sin necesidad de radiación ni medio de contraste, por lo que es frecuentemente el primer estudio de imagen vascular solicitado antes de considerar estudios más detallados como la resonancia magnética.",
+      "La ecografía vascular Doppler utiliza ondas de ultrasonido para medir la velocidad y dirección del flujo sanguíneo dentro de arterias y venas. Permite detectar estrechamientos, obstrucciones, malformaciones arteriovenosas y aneurismas de forma segura y no invasiva, sin necesidad de radiación ni medio de contraste.",
     type: "consultorio",
     duration: "20 a 40 minutos",
     recoveryTime: "No aplica",
@@ -196,55 +196,6 @@ export const services: MedicalService[] = [
         "ecografía vascular Doppler en Tuxtla Gutiérrez",
         "Doppler vascular Chiapas",
         "estudio de arterias y venas",
-      ],
-    },
-  },
-  {
-    id: "s-irm-cardiaca",
-    slug: "resonancia-magnetica-cardiaca",
-    name: "Resonancia Magnética Cardiaca (IRM)",
-    description:
-      "Estudio de imagen avanzada que ofrece un detalle preciso del tejido del corazón y los grandes vasos, sin radiación.",
-    longDescription:
-      "La resonancia magnética cardiaca utiliza un campo magnético para generar imágenes de alta resolución del músculo cardiaco, las cámaras del corazón y los grandes vasos sanguíneos. Es especialmente útil para evaluar cardiomiopatías, malformaciones vasculares y aneurismas de aorta con un nivel de detalle que otros estudios no siempre ofrecen, y no utiliza radiación ionizante.",
-    type: "ambulatorio",
-    duration: "45 a 60 minutos",
-    recoveryTime: "No aplica",
-    isPainful: false,
-    benefits: [
-      "Detalle de imagen muy preciso del tejido cardiaco",
-      "No utiliza radiación ionizante",
-      "Útil para evaluar cardiomiopatías y aneurismas con precisión",
-    ],
-    postOpRecommendations: [],
-    priceRange: "Consultar directamente con el consultorio",
-    technicalSpecs: {
-      Tipo: "Ambulatorio",
-      Duración: "45 a 60 minutos",
-      Doloroso: "No",
-    },
-    faqs: [
-      {
-        question: "¿La resonancia magnética cardiaca es incómoda?",
-        answer:
-          "No es dolorosa, aunque requiere permanecer inmóvil dentro del equipo durante el estudio y puede resultar ruidosa; se informa al paciente previamente para que se sienta preparado.",
-      },
-      {
-        question: "¿Quién no puede realizarse una resonancia magnética cardiaca?",
-        answer:
-          "Personas con ciertos dispositivos metálicos implantados, como algunos marcapasos antiguos, pueden tener restricciones; por eso se revisa el historial médico completo antes de programar el estudio.",
-      },
-    ],
-    relatedConditions: ["d-insuficiencia-cardiaca", "d-cardiomiopatias", "d-aneurisma-aorta", "d-malformaciones-av"],
-    lastReviewed: "2026-12-02",
-    image: "/images/services/resonancia-magnetica-cardiaca.jpg",
-    seo: {
-      title: "Resonancia Magnética Cardiaca",
-      description: "Resonancia magnética cardiaca (IRM) en Tuxtla Gutiérrez, Chiapas. Imagen de alta precisión del corazón.",
-      keywords: [
-        "resonancia magnética cardiaca en Tuxtla Gutiérrez",
-        "IRM cardiaca Chiapas",
-        "estudio de imagen del corazón",
       ],
     },
   },
