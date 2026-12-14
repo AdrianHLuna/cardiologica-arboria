@@ -9,7 +9,7 @@ import ProcedureLineItem from "@/components/ProcedureLineItem";
 import SymptomPulseLine from "@/components/SymptomPulseLine";
 import HeroPulseBars from "@/components/HeroPulseBars";
 import TeamDossier from "@/components/TeamDossier";
-import { MessageCircle, Phone, Stethoscope, Users } from "lucide-react";
+import { ArrowLeftRight, Banknote, CreditCard, MessageCircle, Phone, Stethoscope, Users } from "lucide-react";
 
 export default function Home() {
   const whatsappLink = `https://wa.me/${clinic.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(
@@ -93,23 +93,17 @@ export default function Home() {
         </div>
       </section>
 
-      {/* "Por qué elegirnos": franja cualitativa en vez de cifras
-          inventadas (sin pacientes atendidos/años de experiencia reales en
-          el intake) — 3 hechos reales sobre la estructura de la clínica. */}
+      {/* "Por qué elegirnos": cifras reales confirmadas por la clínica
+          (experiencia de los doctores, pacientes atendidos y equipo certificado;
+          sin procedimientos realizados inventados). */}
       <section className="border-y border-border bg-surface px-4 py-10">
         <div className="mx-auto grid max-w-4xl grid-cols-1 gap-6 text-center sm:grid-cols-3">
-          <div>
-            <p className="font-heading text-3xl font-bold text-primary">3</p>
-            <p className="mt-1 text-sm text-muted-foreground">Cardiólogos bajo un mismo techo</p>
-          </div>
-          <div>
-            <p className="font-heading text-3xl font-bold text-primary">{diseases.length + symptoms.length}</p>
-            <p className="mt-1 text-sm text-muted-foreground">Padecimientos y síntomas cardiovasculares atendidos</p>
-          </div>
-          <div>
-            <p className="font-heading text-3xl font-bold text-primary">{services.length}</p>
-            <p className="mt-1 text-sm text-muted-foreground">Estudios y procedimientos cardiológicos en un solo lugar</p>
-          </div>
+          {(clinic.stats ?? []).map((stat) => (
+            <div key={stat.label}>
+              <p className="font-heading text-3xl font-bold text-primary">{stat.value}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{stat.label}</p>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -125,7 +119,7 @@ export default function Home() {
               Tres especialidades, un solo expediente
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-sm text-ink-foreground/60">
-              Los 3 cardiólogos del consultorio: enfoque clínico, formación y cédulas de cada uno.
+              Cardiólogos con más de 10 años de experiencia: enfoque clínico, cédulas y certificaciones por consejo.
             </p>
           </div>
           <div className="mt-14">
@@ -239,32 +233,71 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Precio/Pago: sin dato real en el intake — la sección existe
-          igual con contenido cualitativo real, nunca una cifra inventada
-          (AGENTS.md §1). */}
+      {/* Precio/Pago: tarifa real de consulta y formas de pago aceptadas
+          (seguros médicos omitidos por indicación expresa de la clínica). */}
       <section aria-labelledby="price-heading" className="bg-surface px-4 py-20">
-        <div className="mx-auto max-w-3xl rounded-[2rem] border border-border bg-background p-8 text-center shadow-sm">
+        <div className="mx-auto max-w-3xl rounded-[2rem] border border-border bg-background p-8 text-center shadow-sm sm:p-10">
           <h2 id="price-heading" className="font-heading text-2xl font-bold text-foreground md:text-3xl">
             Costo de Consulta y Formas de Pago
           </h2>
-          <p className="mt-4 text-muted-foreground">
-            El costo de cada consulta y de los estudios varía según el médico y el procedimiento. Escríbenos por
-            WhatsApp o llama directamente al consultorio y te confirmamos el costo y las formas de pago
-            disponibles antes de tu cita.
+
+          {clinic.consultationPrice && (
+            <div className="mt-6">
+              <p className="font-heading text-4xl font-bold tracking-tight text-primary sm:text-5xl">
+                ${clinic.consultationPrice.toLocaleString("es-MX")}{" "}
+                <span className="text-lg font-semibold text-muted-foreground">MXN</span>
+              </p>
+              <p className="mt-2 text-sm font-medium text-foreground">Consulta de valoración cardiológica</p>
+            </div>
+          )}
+
+          {clinic.paymentMethods && clinic.paymentMethods.length > 0 && (
+            <div className="mt-6">
+              <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                Formas de pago aceptadas
+              </p>
+              <div className="mt-3 flex flex-wrap justify-center gap-2.5">
+                {clinic.paymentMethods.map((method) => {
+                  const Icon =
+                    method.toLowerCase().includes("efectivo")
+                      ? Banknote
+                      : method.toLowerCase().includes("tarjeta")
+                        ? CreditCard
+                        : ArrowLeftRight;
+                  return (
+                    <span
+                      key={method}
+                      className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium text-foreground"
+                    >
+                      <Icon className="h-4 w-4 text-primary" aria-hidden="true" />
+                      {method}
+                    </span>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          <p className="mx-auto mt-6 max-w-xl text-sm text-muted-foreground">
+            El costo de estudios y procedimientos cardiológicos adicionales se confirma al agendar tu cita según la
+            valoración médica.
           </p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
+
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
             <a
               href={whatsappLink}
               target="_blank"
               rel="noreferrer"
-              className="rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground"
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition-transform hover:scale-105"
             >
-              Preguntar costo por WhatsApp
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              Agendar consulta por WhatsApp
             </a>
             <a
               href={`tel:${clinic.phone}`}
-              className="rounded-full border border-border px-6 py-3 text-sm font-semibold text-foreground"
+              className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
             >
+              <Phone className="h-4 w-4" aria-hidden="true" />
               Llamar al consultorio
             </a>
           </div>

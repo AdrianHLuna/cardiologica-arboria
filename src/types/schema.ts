@@ -46,6 +46,7 @@ export const TeamMemberSchema = z.object({
   credentialsProfessionalInstitution: z.string(),
   credentialsSpecialty: z.string().optional(),
   credentialsSpecialtyInstitution: z.string().optional(),
+  certifications: z.array(z.string()).optional(),
   // Prohibido generar con IA un rostro "de" un médico real con nombre real
   // (AGENTS.md §5) — se deja sin foto hasta contar con una real.
   photo: z.string().optional(),

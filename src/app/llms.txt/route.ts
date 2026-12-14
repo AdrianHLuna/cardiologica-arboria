@@ -19,12 +19,15 @@ ${team
         m.credentialsSpecialty
           ? ` · Céd. Esp. ${m.credentialsSpecialty} (${m.credentialsSpecialtyInstitution})`
           : ""
-      }`
+      }${m.certifications?.length ? ` · Certificaciones: ${m.certifications.join(", ")}` : ""}`
   )
   .join("\n")}
 
 ## Credenciales y Confianza
 - COFEPRIS: ${clinic.cofepris || "En trámite"}
+${clinic.stats?.length ? clinic.stats.map((s) => `- ${s.value}: ${s.label}`).join("\n") : ""}
+${clinic.consultationPrice ? `- Costo de consulta: $${clinic.consultationPrice.toLocaleString("es-MX")} MXN` : ""}
+${clinic.paymentMethods?.length ? `- Formas de pago: ${clinic.paymentMethods.join(", ")}` : ""}
 - Descripción: ${clinic.legalDescription}
 
 ## Ubicación y Contacto

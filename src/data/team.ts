@@ -21,6 +21,10 @@ export const team: TeamMember[] = [
     credentialsProfessionalInstitution: "UNACH",
     credentialsSpecialty: "9648594",
     credentialsSpecialtyInstitution: "UNACH",
+    certifications: [
+      "Consejo Mexicano de Cardiología",
+      "Consejo Mexicano de Ecocardiografía",
+    ],
     photo: "/aboutme_jesus_antonio.jpg",
   },
   {
@@ -33,6 +37,10 @@ export const team: TeamMember[] = [
     credentialsProfessionalInstitution: "UNACH",
     credentialsSpecialty: "9640521",
     credentialsSpecialtyInstitution: "UNAM",
+    certifications: [
+      "Consejo Mexicano de Cardiología",
+      "Consejo Mexicano de Cardiología Intervencionista",
+    ],
     photo: "/aboutme_juan_jose.jpg",
   },
   {
@@ -45,6 +53,10 @@ export const team: TeamMember[] = [
     credentialsProfessionalInstitution: "UADG",
     credentialsSpecialty: "6249639",
     credentialsSpecialtyInstitution: "UNAM",
+    certifications: [
+      "Consejo Mexicano de Cardiología",
+      "Consejo Mexicano de Cardiología Intervencionista",
+    ],
     photo: "/aboutme_juan_carlos.jpg",
   },
 ];

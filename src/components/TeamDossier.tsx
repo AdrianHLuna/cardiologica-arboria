@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { GraduationCap } from "lucide-react";
+import { Award, GraduationCap } from "lucide-react";
 import type { TeamMember } from "@/types/schema";
 
 interface TeamDossierProps {
@@ -105,9 +105,23 @@ export default function TeamDossier({ team }: TeamDossierProps) {
                       </span>
                     ))}
                   </div>
-                  <p className="mt-3 text-[11px] text-ink-foreground/40">
-                    Espacio reservado para certificados y diplomados — se agregan conforme estén disponibles.
-                  </p>
+                  {member.certifications && member.certifications.length > 0 && (
+                    <div className="mt-4">
+                      <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-ink-foreground/50">
+                        <Award className="h-3.5 w-3.5 text-primary" aria-hidden="true" /> Certificaciones
+                      </p>
+                      <div className="mt-2.5 flex flex-wrap gap-2">
+                        {member.certifications.map((cert) => (
+                          <span
+                            key={cert}
+                            className="rounded-full border border-primary/25 bg-primary/10 px-3 py-1.5 text-xs font-medium text-ink-foreground/90"
+                          >
+                            {cert}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

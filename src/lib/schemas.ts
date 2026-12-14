@@ -67,6 +67,11 @@ export function baseGraph() {
             },
           ]
         : []),
+      ...(member.certifications ?? []).map((cert) => ({
+        "@type": "EducationalOccupationalCredential",
+        credentialCategory: "Certificación",
+        recognizedBy: { "@type": "Organization", name: cert },
+      })),
     ],
     worksFor: { "@id": IDS.clinic },
   }));
@@ -102,6 +107,9 @@ export function baseGraph() {
       ...(clinic.openingHours ? { openingHours: clinic.openingHours } : {}),
       hasMap: clinic.googleMapsUrl,
       isAcceptingNewPatients: clinic.acceptingNewPatients,
+      ...(clinic.consultationPrice
+        ? { priceRange: `$${clinic.consultationPrice.toLocaleString("es-MX")} MXN` }
+        : {}),
       ...(clinic.paymentMethods ? { paymentAccepted: clinic.paymentMethods.join(", ") } : {}),
       employee: physicians,
       sameAs: clinic.sameAs || [],
